@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Darren Mok · Design Fabrication</title>
+  <meta name="description" content="Darren Mok is a design fabricator in Singapore: furniture, sculptures, set builds and everything else.">
+  <meta property="og:title" content="Darren Mok · Design Fabrication">
+  <meta property="og:description" content="We make the difficult happen.">
+  <meta property="og:image" content="img/work/restaurant-relief-mural-2.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#top">Darren Mok</a>
+  <nav>
+    <a href="#index">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- Full-screen image stack: each slide pins, the next one slides over it -->
+  <section class="stack" id="stack" aria-label="Featured work"></section>
+
+  <!-- Index of all work -->
+  <section class="index" id="index">
+    <div class="index-head">
+      <h2>Work</h2>
+      <div class="filters" role="tablist" aria-label="Filter by category">
+        <button class="filter is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button class="filter" data-filter="furniture" role="tab" aria-selected="false">Furniture</button>
+        <button class="filter" data-filter="sculptures" role="tab" aria-selected="false">Sculptures</button>
+        <button class="filter" data-filter="set-builds" role="tab" aria-selected="false">Set builds</button>
+        <button class="filter" data-filter="everything-else" role="tab" aria-selected="false">Everything else</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="about" id="about">
+    <p class="label">About</p>
+    <p class="about-text">Darren Mok is a design fabricator in Singapore. He builds the pieces that are hard to make: furniture, sculpture, sets and whatever falls in between.</p>
+  </section>
+
+  <section class="contact" id="contact">
+    <p class="label">Contact</p>
+    <!-- TODO: add WhatsApp link once we have the number -->
+    <a class="contact-mail" href="mailto:darren@cutanything.co">darren@cutanything.co</a>
+    <div class="contact-links">
+      <a href="https://www.instagram.com/craphitsthefan/" target="_blank" rel="noopener">Instagram @craphitsthefan</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <span>© <span id="year"></span> Darren Mok</span>
+  <span>Singapore</span>
+</footer>
+
+<dialog class="viewer" id="viewer">
+  <button class="viewer-close" aria-label="Close">Close</button>
+  <div class="viewer-media" id="viewer-media"></div>
+  <div class="viewer-caption">
+    <h3 id="viewer-title"></h3>
+    <dl class="viewer-details" id="viewer-details"></dl>
+    <div class="viewer-body" id="viewer-body"></div>
+  </div>
+</dialog>
+
+<script src="js/projects.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
