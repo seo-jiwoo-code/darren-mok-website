@@ -27,6 +27,21 @@ You can also double-click `index.html`.
 
 To add a project, put its photos in `img/work/` and add an entry to `PROJECTS`. The category must be one of `furniture`, `sculptures`, `set-builds` or `everything-else`.
 
+## What's in this repo
+
+| Folder | What | Used by the site? |
+|---|---|---|
+| `index.html`, `css/`, `js/`, `img/work/` | The website itself. Photos are web-sized (max 2400px). | Yes |
+| `hi-res/` | 4K AI-upscaled versions of the original 11 project photos (PNG). Use them for print, proposals or social. | No |
+| `source-photos/` | Every original photo as first received (WhatsApp/phone quality). | No |
+| `docs/` | Strategy notes, photo-to-project mapping, and the colour palette. | No |
+
+`source-photos/` file names from 13 Dec 2026, mapped to projects (the first 11 are also listed in `docs/STRATEGY.md`):
+- `14.58.20`: time capsule installed. `14.58.19 (2)`: launch event. `14.58.19 (3)`: raw metal in the workshop. `14.58.19` and `14.58.19 (1)`: 3D model renders.
+- `15.32.23`: shell headboard. `15.32.23 (1)`: two-tone cabinet. `15.32.23 (2)`: birch table.
+
+The `hi-res/` and `source-photos/` folders can be deleted before hosting if you want a lighter deploy. The site doesn't reference them.
+
 ## Host it and connect your domain
 
 Pick one option. All three are free for a site like this.
