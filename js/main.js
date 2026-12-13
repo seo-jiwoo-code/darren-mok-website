@@ -32,7 +32,14 @@
       if (!img.naturalWidth) return;
       const ir = img.naturalWidth / img.naturalHeight;
       const kept = Math.min(ir / vr, vr / ir); // share of the photo still visible when filling
-      sl.classList.toggle("is-whole", kept < 0.8);
+      const whole = kept < 0.8;
+      sl.classList.toggle("is-whole", whole);
+      // In "whole" mode, show the photo in a frame no narrower than 4:5 (portraits)
+      // and no flatter than 16:10 (landscapes): trims top/bottom so it appears larger.
+      if (whole) {
+        const frame = Math.min(Math.max(ir, 0.8), 1.6);
+        sl.style.setProperty("--frame", frame);
+      }
     });
   }
   slides.forEach((sl) => sl.querySelector(".slide-fg").addEventListener("load", fit));
