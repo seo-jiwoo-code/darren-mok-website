@@ -45,6 +45,17 @@
   );
   stack.querySelectorAll(".slide").forEach((s) => io.observe(s));
 
+  // What we make
+  const counts = {};
+  projects.forEach((p) => (counts[p.category] = (counts[p.category] || 0) + 1));
+  document.getElementById("make-list").innerHTML = Object.keys(cats).map((k, i) => `
+    <li><button class="make-item" data-jump="${k}">
+      <span class="make-no">${pad(i + 1)}</span>
+      <span class="make-name">${cats[k]}</span>
+      <span class="make-text">${window.CATEGORY_TEXT[k]}</span>
+      <span class="make-count">${counts[k] || 0} projects &rarr;</span>
+    </button></li>`).join("");
+
   // Index grid
   const grid = document.getElementById("grid");
   grid.innerHTML = projects.map((p) => `
@@ -67,6 +78,34 @@
     })
   );
 
+  document.querySelectorAll("[data-jump]").forEach((b) =>
+    b.addEventListener("click", () => {
+      document.querySelector(`.filter[data-filter="${b.dataset.jump}"]`).click();
+      document.getElementById("index").scrollIntoView();
+    })
+  );
+
+  // From the workshop
+  document.getElementById("process-strip").innerHTML = window.PROCESS.map((w) => `
+    <button class="process-item" ${w.project ? `data-id="${w.project}"` : ""}>
+      <img src="img/work/${w.image}" alt="${esc(w.caption)}" loading="lazy">
+      <span>${esc(w.caption)}</span>
+    </button>`).join("");
+
+  // Map
+  if (window.L) {
+    const here = [1.34005, 103.9112];
+    const map = L.map("map", { scrollWheelZoom: false, zoomControl: false, attributionControl: true }).setView(here, 16);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      maxZoom: 19,
+    }).addTo(map);
+    L.control.zoom({ position: "bottomright" }).addTo(map);
+    L.marker(here, {
+      icon: L.divIcon({ className: "map-pin", html: "<span></span>", iconSize: [18, 18], iconAnchor: [9, 9] }),
+    }).addTo(map);
+  }
+
   // Viewer
   const viewer = document.getElementById("viewer");
   function open(id) {
@@ -86,8 +125,8 @@
     history.replaceState(null, "", "#" + p.id);
   }
   document.addEventListener("click", (e) => {
-    const t = e.target.closest(".slide, .card");
-    if (t) open(t.dataset.id);
+    const t = e.target.closest(".slide, .card, .process-item");
+    if (t && t.dataset.id) open(t.dataset.id);
   });
   viewer.querySelector(".viewer-close").addEventListener("click", () => viewer.close());
   viewer.addEventListener("close", () => history.replaceState(null, "", location.pathname));

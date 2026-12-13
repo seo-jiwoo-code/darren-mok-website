@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -18,7 +19,8 @@
 <header class="nav">
   <a class="brand" href="#top">Darren Mok</a>
   <nav>
-    <a href="#index">Work</a>
+    <a href="#make">Work</a>
+    <a href="#process">Process</a>
     <a href="#about">About</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -28,6 +30,12 @@
 
   <!-- Full-screen image stack: each slide pins, the next one slides over it -->
   <section class="stack" id="stack" aria-label="Featured work"></section>
+
+  <!-- What we make: the four categories -->
+  <section class="make" id="make">
+    <p class="label">What we make</p>
+    <ol class="make-list" id="make-list"></ol>
+  </section>
 
   <!-- Index of all work -->
   <section class="index" id="index">
@@ -44,18 +52,45 @@
     <div class="grid" id="grid"></div>
   </section>
 
+  <!-- Work in progress -->
+  <section class="process" id="process">
+    <div class="process-head">
+      <p class="label">Process</p>
+      <h2>From the workshop</h2>
+      <span class="process-hint">Scroll &rarr;</span>
+    </div>
+    <div class="process-strip" id="process-strip"></div>
+  </section>
+
   <section class="about" id="about">
     <p class="label">About</p>
-    <p class="about-text">Darren Mok is a design fabricator in Singapore. He builds the pieces that are hard to make: furniture, sculpture, sets and whatever falls in between.</p>
+    <p class="about-text">Lots of artists and designers love to design. Fewer want to build. That's where we come in.</p>
+    <div class="about-cols">
+      <p class="about-story">Darren Mok started with small projects. Over the past six years they have grown into murals, museum exhibits, furniture, time capsules and full set builds for hotels, brands and institutions across Singapore.</p>
+      <dl class="values">
+        <div><dt>Reliable</dt><dd>We do what we say, when we say it.</dd></div>
+        <div><dt>Passionate</dt><dd>We care how a piece is made, not only how it looks.</dd></div>
+        <div><dt>Inquisitive</dt><dd>Every brief is a new problem, and working out how is the part we enjoy.</dd></div>
+      </dl>
+    </div>
   </section>
 
   <section class="contact" id="contact">
-    <p class="label">Contact</p>
-    <!-- TODO: add WhatsApp link once we have the number -->
-    <a class="contact-mail" href="mailto:darren@cutanything.co">darren@cutanything.co</a>
-    <div class="contact-links">
-      <a href="https://www.instagram.com/craphitsthefan/" target="_blank" rel="noopener">Instagram @craphitsthefan</a>
+    <div class="contact-info">
+      <p class="label">Contact</p>
+      <!-- TODO: add WhatsApp link once we have the number -->
+      <a class="contact-mail" href="mailto:darren@cutanything.co">darren@cutanything.co</a>
+      <address class="contact-address">
+        25 Kaki Bukit Road 4, #06-61<br>
+        Synergy @ KB<br>
+        Singapore 417800
+      </address>
+      <div class="contact-links">
+        <a href="https://www.google.com/maps/search/?api=1&query=25+Kaki+Bukit+Road+4+Singapore+417800" target="_blank" rel="noopener">Directions</a>
+        <a href="https://www.instagram.com/craphitsthefan/" target="_blank" rel="noopener">Instagram @craphitsthefan</a>
+      </div>
     </div>
+    <div class="contact-map" id="map" aria-label="Map showing the workshop at 25 Kaki Bukit Road 4"></div>
   </section>
 
 </main>
@@ -75,6 +110,7 @@
   </div>
 </dialog>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script src="js/projects.js"></script>
 <script src="js/main.js"></script>
 </body>

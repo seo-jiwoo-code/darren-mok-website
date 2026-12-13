@@ -1,6 +1,6 @@
 # Darren Mok · Design Fabrication
 
-Portfolio site for Darren Mok, a design fabricator in Singapore. It's plain HTML, CSS and JavaScript: no build step and no dependencies. Any static host can serve it as is.
+Portfolio site for Darren Mok, a design fabricator in Singapore. It's plain HTML, CSS and JavaScript: no build step and no dependencies. Any static host can serve it as is. The map uses Leaflet and OpenStreetMap tiles, both loaded from the web, so it needs no API key.
 
 ## Preview it on your computer
 
@@ -16,9 +16,12 @@ You can also double-click `index.html`.
 
 | What | Where |
 |---|---|
-| Projects: title, client, category, description, photos | `js/projects.js`, the `PROJECTS` list |
+| Projects: title, details table, write-up, photos | `js/projects.js`, the `PROJECTS` list |
+| Category descriptions ("What we make") | `js/projects.js`, `CATEGORY_TEXT` |
+| Work-in-progress strip ("From the workshop") | `js/projects.js`, `PROCESS` |
 | Full-screen photos at the top, and their order | `js/projects.js`, the `STACK` list at the bottom |
-| Headline, About text, contact details | `index.html` |
+| Headline, About text, address, contact details | `index.html` |
+| Map pin position | `js/main.js`, search for `const here` |
 | Colours and fonts | `css/styles.css`, the `:root` block at the top |
 | Photos | `img/work/` (JPG, about 2400px on the long edge) |
 
@@ -47,5 +50,5 @@ Copy every file into the web root, for example `/var/www/html` behind nginx or A
 
 ## Still to fill in
 - WhatsApp number for the contact section (`index.html`)
-- Photos and descriptions for The Kirin project and the Sentosa project
+- Photos and a description for The Kirin project
 - The Michelin restaurant's name, if it can be credited

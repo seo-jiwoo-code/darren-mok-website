@@ -172,7 +172,92 @@ window.PROJECTS = [
     ],
     images: ["school-carved-signboard.jpg"],
   },
+  {
+    id: "sentosa-time-capsule",
+    title: "Golden Jubilee Time Capsule",
+    category: "everything-else",
+    details: {
+      clients: "Sentosa",
+      year: "2022",
+      location: "Sentosa, Singapore",
+      role: null,
+      materials: "Laser-cut metal, white finish",
+      type: "Public / Events",
+    },
+    body: [
+      "A time capsule for Sentosa's 50th anniversary, unveiled at the Golden Jubilee celebration and sealed on 2 September 2022.",
+      "The faceted form is wrapped in laser-cut panels patterned like tree rings. We developed it as a 3D model first, including the platform that holds the book inside, then cut and assembled it in metal.",
+    ],
+    images: [
+      "sentosa-capsule-installed.jpg",
+      "sentosa-capsule-launch.jpg",
+      "sentosa-capsule-workshop.jpg",
+      "sentosa-capsule-model.jpg",
+      "sentosa-capsule-model-detail.jpg",
+    ],
+  },
+  {
+    id: "shell-headboard",
+    title: "Shell Headboard",
+    category: "furniture",
+    details: {
+      clients: null,
+      year: null,
+      location: "Singapore",
+      role: null,
+      materials: "Upholstered panels, channel stitching",
+      type: null,
+    },
+    body: [
+      "A custom headboard in the shape of a scallop shell, upholstered in channels that fan out from the base.",
+      "Switches and reading-light recesses are built into both sides, so it works as part of the room and not just a backdrop.",
+    ],
+    images: ["shell-headboard.jpg"],
+  },
+  {
+    id: "two-tone-cabinet",
+    title: "Two-Tone Cabinet",
+    category: "furniture",
+    details: {
+      clients: null,
+      year: null,
+      location: "Singapore",
+      role: null,
+      materials: "Birch plywood, laminate fronts",
+      type: null,
+    },
+    body: [
+      "A low cabinet in birch plywood with laminate fronts in red and orange.",
+      "Finger holes replace handles, and a port in the top lets cables run straight through.",
+    ],
+    images: ["laminate-cabinet.jpg"],
+  },
+  {
+    id: "birch-table",
+    title: "Birch Table",
+    category: "furniture",
+    details: {
+      clients: null,
+      year: null,
+      location: "Singapore",
+      role: null,
+      materials: "Birch plywood",
+      type: null,
+    },
+    body: [
+      "A table in birch plywood. The top rests on two legs, each made of two panels slotted into a cross, so the exposed ply edges become the detail.",
+    ],
+    images: ["birch-plywood-table.jpg"],
+  },
 ];
+
+// Category descriptions for the "What we make" section.
+window.CATEGORY_TEXT = {
+  furniture: "Custom cabinets, bed frames, tables, counters and built-in joinery, made to fit the space and the brief.",
+  sculptures: "Murals, relief artworks and sculptural pieces. Often an artist's or designer's concept, turned into something that stands up and lasts.",
+  "set-builds": "Booths, pop-ups, retail displays, exhibition showcases and event sets, built to deadline and easy to install and move.",
+  "everything-else": "Custom chess boards for luxury brands, corporate gifts, trophies, time capsules, signage and the one-off pieces that don't fit anywhere else.",
+};
 
 window.CATEGORIES = {
   furniture: "Furniture",
@@ -199,5 +284,15 @@ window.STACK = [
   { id: "goodwood-park-heritage", image: "goodwood-park-diorama-2.jpg" },
   { id: "dbs-recycled-city-map", image: "dbs-recycled-city-map.jpg" },
   { id: "hotel-jen-mural", image: "hotel-jen-mural.jpg" },
-  { id: "durian-display-stand", image: "durian-display-stand.jpg" },
+  { id: "sentosa-time-capsule", image: "sentosa-capsule-installed.jpg" },
+];
+
+// Work-in-progress shots for the "From the workshop" strip. project: id to open on click (optional).
+window.PROCESS = [
+  { image: "sentosa-capsule-model.jpg", caption: "Time capsule: the 3D model", project: "sentosa-time-capsule" },
+  { image: "sentosa-capsule-model-detail.jpg", caption: "Time capsule: the book platform", project: "sentosa-time-capsule" },
+  { image: "sentosa-capsule-workshop.jpg", caption: "Time capsule: raw metal, before finishing", project: "sentosa-time-capsule" },
+  { image: "school-carved-signboard.jpg", caption: "明德正心: carved teak on the bench", project: "school-carved-signboard" },
+  { image: "laminate-cabinet.jpg", caption: "Two-tone cabinet on the trestles", project: "two-tone-cabinet" },
+  { image: "birch-plywood-table.jpg", caption: "Birch table, before delivery", project: "birch-table" },
 ];
